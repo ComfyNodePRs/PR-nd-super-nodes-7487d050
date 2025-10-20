@@ -8,12 +8,16 @@ on:
     paths:
       - "pyproject.toml"
 
+permissions:
+  issues: write
+
 jobs:
   publish-node:
     permissions:
       contents: write
     name: Publish Custom Node to registry
     runs-on: ubuntu-latest
+    if: ${{ github.repository_owner == 'HenkDz' }}
 
     steps:
       - name: Check out code
